@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CJ Renz M. Maranan | Personal Portfolio</title>
+<style>
+:root {
+  --site-primary: #173b57;
+  --site-secondary: #dcebf2;
+  --site-background: #f5f8fa;
+  --site-on-primary: #ffffff;
+  --site-on-secondary: #173b57;
+  --site-on-background: #172b3a;
+  --site-font-body: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --site-font-heading: Inter, ui-sans-serif, system-ui, sans-serif;
+  --site-heading-scale: 1;
+  --site-spacing-scale: 1;
+  --site-radius-scale: 1;
+  --site-decoration-opacity: 1;
+  --surface: light-dark(#ffffff, #17232c);
+  --muted: light-dark(#5d6e7b, #b6c4ce);
+  --line: light-dark(#dce5eb, #354651);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: var(--site-font-body); background: var(--site-background); color: var(--site-on-background); }
+.site-root { min-height: 100vh; width: 100%; background-color: var(--site-background); color: var(--site-on-background); border-radius: 0; }
+nav { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: calc(16px * var(--site-spacing-scale)) max(6vw, 22px); background: var(--site-primary); color: var(--site-on-primary); }
+.brand { font-weight: 800; letter-spacing: .03em; }
+nav a { color: var(--site-on-primary); text-decoration: none; font-size: .92rem; margin-left: 20px; opacity: .92; }
+nav a:hover { text-decoration: underline; }
+.hero { background: var(--site-primary); color: var(--site-on-primary); padding: clamp(62px, 10vw, 112px) max(8vw, 24px) 82px; position: relative; overflow: hidden; }
+.hero:after { content: ""; position: absolute; width: 360px; height: 360px; border: 1px solid rgba(255,255,255,.18); border-radius: 50%; right: -90px; top: -150px; box-shadow: 0 0 0 38px rgba(255,255,255,.035), 0 0 0 78px rgba(255,255,255,.025); opacity: var(--site-decoration-opacity); pointer-events: none; }
+.hero-inner { max-width: 1040px; margin: auto; position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) 250px; align-items: center; gap: 42px; }
+.hero-content { min-width: 0; }
+.profile-photo { width: 240px; height: 240px; object-fit: cover; object-position: center 28%; border-radius: 50%; border: 5px solid rgba(255,255,255,.85); box-shadow: 0 12px 32px rgba(0,0,0,.22); display: block; }
+@media (max-width: 650px) { .hero-inner { grid-template-columns: 1fr; gap: 28px; } .profile-photo { width: 190px; height: 190px; grid-row: 1; margin: 0 auto; } }
+.eyebrow { text-transform: uppercase; letter-spacing: .18em; font-size: .76rem; font-weight: 700; color: #b9d9e9; }
+h1 { font-family: var(--site-font-heading); font-size: clamp(2.5rem, 6vw, calc(4.7rem * var(--site-heading-scale))); line-height: 1.04; margin: 18px 0; letter-spacing: -.045em; }
+.hero p { max-width: 650px; color: #e2edf3; font-size: clamp(1rem, 2vw, 1.18rem); line-height: 1.8; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.btn { display: inline-block; padding: 12px 19px; border-radius: calc(8px * var(--site-radius-scale)); text-decoration: none; font-weight: 700; border: 1px solid transparent; }
+.btn-light { background: #ffffff; color: #173b57; }
+.btn-outline { border-color: rgba(255,255,255,.6); color: white; }
+main { max-width: 1040px; margin: auto; padding: 20px 24px 70px; }
+section { padding: 58px 0 16px; scroll-margin-top: 65px; }
+.section-kicker { color: #36718f; font-size: .76rem; text-transform: uppercase; letter-spacing: .16em; font-weight: 800; }
+h2 { font-size: calc(2rem * var(--site-heading-scale)); letter-spacing: -.03em; margin: 8px 0 18px; }
+.lead { max-width: 760px; color: var(--muted); line-height: 1.85; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; margin-top: 24px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: calc(14px * var(--site-radius-scale)); padding: calc(23px * var(--site-spacing-scale)); }
+.card h3 { margin: 0 0 10px; font-size: 1.08rem; }
+.card p, .card li { color: var(--muted); line-height: 1.7; }
+.skills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.skill { background: var(--site-secondary); color: var(--site-on-secondary); border-radius: 999px; padding: 9px 14px; font-size: .9rem; font-weight: 650; }
+.project-label { color: #36718f; font-size: .75rem; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; }
+.contact-panel { background: var(--site-secondary); color: var(--site-on-secondary); border-radius: calc(18px * var(--site-radius-scale)); padding: clamp(25px, 5vw, 44px); margin-top: 25px; }
+.contact-panel p { line-height: 1.8; }
+.contact-links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 18px; }
+.contact-links a { color: var(--site-on-secondary); font-weight: 700; }
+.profile-note { border-left: 4px solid var(--site-primary); padding: 18px 22px; margin: 28px 0 0; background: var(--surface); color: var(--muted); font-style: italic; line-height: 1.8; }
+.skill-group { margin-top: 18px; }
+.skill-group h3 { margin-bottom: 6px; }
+.skill-group p { color: var(--muted); line-height: 1.7; margin-top: 0; }
+footer { padding: 25px; text-align: center; color: var(--muted); border-top: 1px solid var(--line); font-size: .88rem; }
+@media (max-width: 650px) { nav { align-items: flex-start; flex-direction: column; } nav a { margin: 0 14px 0 0; } .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="site-root">
+<nav><div class="brand">CJ RENZ MARANAN</div><div><a href="#about">About</a><a href="#skills">Skills</a><a href="#potential">Potential</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div></nav>
+<header class="hero" id="home"><div class="hero-inner"><div class="hero-content"><div class="eyebrow">HIRE ME · PERSONAL PORTFOLIO</div><h1>CJ Renz M.<br>Maranan</h1><p><strong>IT STUDENT &amp; ASPIRING IT PROFESSIONAL</strong></p><p>Welcome to my personal portfolio. I am a Bachelor of Science in Information Technology student at Batangas State University, eager to learn, solve problems, and use technology to support people and organizations. I am developing my skills in programming, networking, cybersecurity, and information systems.</p><div class="actions"><a class="btn btn-light" href="#about">Know More About Me</a><a class="btn btn-outline" href="#contact">Contact Me</a></div></div><img class="profile-photo" src="profile.webp" alt="Professional profile photo"></div></header>
+<main>
+<section id="about"><div class="section-kicker">A little introduction</div><h2>About Me</h2><p class="lead">I am CJ Renz M. Maranan, a Bachelor of Science in Information Technology student at Batangas State University. I am interested in information technology, especially computer systems, networking, web development, and technical support. I value teamwork, responsibility, and continuous learning. My goal is to gain practical experience and grow into a capable IT professional.</p><div class="grid"><article class="card"><h3>My Career Goal</h3><p>To apply the knowledge I gain through my studies, develop stronger technical skills, and contribute to an organization by providing reliable and helpful IT solutions.</p></article><article class="card"><h3>What I Bring</h3><p>A willingness to learn, patience when solving problems, adaptability, good communication, and a responsible approach to assigned tasks.</p></article></div></section>
+<section id="skills"><div class="section-kicker">What I can contribute</div><h2>Skills &amp; Knowledge</h2><p class="lead">These are areas I have studied and practiced through coursework and academic activities.</p><div class="grid"><article class="card skill-group"><h3>Technical Skills</h3><p>Basic Python, Flask fundamentals, HTML and CSS, SQL/MySQL fundamentals, and computer troubleshooting.</p></article><article class="card skill-group"><h3>IT Foundations</h3><p>Networking fundamentals, IP configuration, DNS and DHCP concepts, and cybersecurity awareness.</p></article><article class="card skill-group"><h3>Productivity Tools</h3><p>Microsoft Office and basic documentation, research, and presentation skills.</p></article><article class="card skill-group"><h3>Personal Strengths</h3><p>Communication, teamwork, problem-solving, time management, adaptability, and willingness to learn.</p></article></div></section>
+<section id="potential"><div class="section-kicker">How I can grow with your team</div><h2>My Potential</h2><div class="grid"><article class="card"><h3>Learning &amp; Improvement</h3><p>I am willing to learn new tools and technologies, accept feedback, and continuously improve my technical abilities.</p></article><article class="card"><h3>Problem-Solving</h3><p>I approach tasks patiently and logically, and I am motivated to find practical solutions to technical challenges.</p></article><article class="card"><h3>Adaptability</h3><p>I can adjust to new instructions, work environments, and team requirements while staying focused on assigned tasks.</p></article><article class="card"><h3>Team Collaboration</h3><p>I value clear communication, respect, and cooperation when working with classmates and project teams.</p></article></div><blockquote class="profile-note">“Every opportunity to learn is a step toward becoming a better IT professional.”</blockquote></section>
+<section id="projects"><div class="section-kicker">Learning through practice</div><h2>Academic Projects & Learning</h2><p class="lead">These examples represent school-related work and areas of study that have helped me develop my IT knowledge.</p><div class="grid"><article class="card"><div class="project-label">Web Development · Python</div><h3>Book Management Web Application</h3><p>A basic Flask application developed as a learning activity. It includes user registration and login, book records, and functions for managing a user's reading list.</p></article><article class="card"><div class="project-label">Cybersecurity · Research / System Concept</div><h3>Cybersecurity Awareness Training Portal</h3><p>A proposed web-based learning and quiz platform designed to help employees understand phishing, malware, password hygiene, and other common cyber threats.</p></article><article class="card"><div class="project-label">Networking</div><h3>Network Configuration Activities</h3><p>Hands-on classroom exercises involving IP configuration, subnet masks, DNS, DHCP, and basic network troubleshooting.</p></article><article class="card"><div class="project-label">Technical Foundations</div><h3>IT Support & Troubleshooting Practice</h3><p>Developing foundational knowledge of computer hardware and software, system management, and practical troubleshooting approaches.</p></article></div></section>
+<section id="education"><div class="section-kicker">My background</div><h2>Education</h2><article class="card"><h3>Bachelor of Science in Information Technology</h3><p>Batangas State University – The National Engineering University</p><p>Currently developing knowledge and practical skills in programming, databases, networking, cybersecurity, and information systems.</p></article></section>
+<section id="why-hire"><div class="section-kicker">Why work with me</div><h2>Why Consider Me?</h2><p class="lead">As an IT student starting my professional journey, I can bring a positive attitude, a strong willingness to learn, and a responsible approach to new tasks. I am ready to build experience, support a team, and apply the knowledge I gain from my studies.</p></section>
+<section id="contact"><div class="section-kicker">Let's connect</div><h2>Contact Me</h2><div class="contact-panel"><h3>I'm open to learning and career opportunities.</h3><p>If you would like to discuss an opportunity, ask about my academic projects, or connect professionally, feel free to reach out.</p><p><strong>Email:</strong> <a href="mailto:24-36772@g.batstate-u.edu.ph">24-36772@g.batstate-u.edu.ph</a></p><div class="contact-links"><a href="mailto:24-36772@g.batstate-u.edu.ph">Send an Email</a><a href="#home">Back to Top ↑</a></div><p><strong>LinkedIn / Portfolio:</strong> Not added yet</p></div></section>
+</main>
+<footer>© 2026 CJ Renz M. Maranan · Personal Portfolio</footer>
+</div>
+</body>
+</html>
